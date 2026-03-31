@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অন্ধকারের আর্কাইভ — কালো যাদু ও কুফরির গবেষণা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700;900&family=Noto+Serif+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050506;--deep:#0c090d;--card:#141016;--line:#2b1e2a;--txt:#d8cbcb;--muted:#9d8d94;
+  --red:#9e0f1f;--gold:#c7a45c;--gold2:#edd08b;--ok:#1d8f62;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Serif Bengali",serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:9999}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:linear-gradient(180deg,rgba(5,5,6,.95),transparent);border-bottom:1px solid transparent;transition:.25s}
+nav.s{background:rgba(5,5,6,.95);border-bottom-color:var(--line)}
+.logo{font-family:"Cinzel Decorative",serif;color:var(--gold2);letter-spacing:.06em;font-size:1rem}
+.links{display:flex;gap:1.2rem;font-family:"Cinzel",serif;font-size:.72rem;color:var(--muted)}
+.links a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:5px 9px}
+
+section{position:relative;z-index:1}
+.container{max-width:1150px;margin:0 auto;padding:0 18px}
+
+#hero{min-height:100vh;display:grid;place-items:center;position:relative}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.26) contrast(1.1)}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(158,15,31,.2),transparent 58%),linear-gradient(180deg,rgba(5,5,6,.7),rgba(5,5,6,.95))}
+.hero-content{position:relative;text-align:center;padding:90px 18px 40px;max-width:900px}
+.eyebrow{font-family:"Cinzel",serif;letter-spacing:.34em;color:#c46e79;font-size:.68rem;margin-bottom:14px}
+h1{font-family:"Cinzel Decorative",serif;font-size:clamp(2rem,6vw,4.6rem);line-height:1.08;color:var(--gold2);text-shadow:0 0 22px rgba(199,164,92,.25)}
+.sub{font-family:"Cinzel",serif;color:#cc7a87;letter-spacing:.22em;font-size:clamp(.8rem,1.7vw,1.1rem);margin:10px 0 18px}
+.desc{line-height:1.9;color:#b2a0a8;max-width:700px;margin:0 auto 24px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 18px;font-family:"Cinzel",serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line)}
+.btn.pr{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ol{color:var(--gold);background:transparent}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,8,12,.8);backdrop-filter:blur(8px)}
+.st{padding:20px 10px;text-align:center;border-right:1px solid var(--line)}
+.st:last-child{border-right:none}
+.n{font-family:"Cinzel Decorative",serif;color:var(--gold2);font-size:1.8rem}
+.l{font-family:"Cinzel",serif;color:var(--muted);font-size:.65rem;letter-spacing:.14em}
+
+.sec{padding:70px 0}
+.head{text-align:center;margin-bottom:34px}
+.tag{font-family:"Cinzel",serif;font-size:.63rem;color:#bf7b86;letter-spacing:.32em;text-transform:uppercase}
+.ttl{font-family:"Cinzel Decorative",serif;font-size:clamp(1.5rem,3vw,2.6rem);color:var(--gold2);margin:8px 0}
+.line{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto}
+.sd{color:var(--muted);max-width:700px;margin:10px auto 0;line-height:1.8}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-4px)}
+.card{cursor:pointer}
+.v{height:190px;position:relative;background:#100}
+.v img{width:100%;height:100%;object-fit:cover;filter:brightness(.56)}
+.v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(5,5,6,.85))}
+.body{padding:14px}
+.ct{font-family:"Cinzel",serif;font-size:.58rem;color:#cc7a87;letter-spacing:.2em;text-transform:uppercase}
+.ch{font-family:"Cinzel",serif;color:var(--gold2);font-size:1rem;line-height:1.5;margin:6px 0}
+.cp{color:var(--muted);line-height:1.7;font-size:.88rem}
+.meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;color:#8f7f87;font-size:.65rem;font-family:"Cinzel",serif}
+.ev{display:inline-block;margin-top:8px;font-size:.6rem;font-family:"Cinzel",serif;letter-spacing:.12em;padding:3px 7px;border:1px solid var(--line);color:#bda17f}
+.ev.high{border-color:#2d6f52;color:#89d0b1}
+.ev.med{border-color:#6c5d2c;color:#d4bf78}
+.ev.low{border-color:#6d3434;color:#da9a9a}
+
+.toolbar{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);padding:10px 12px;color:var(--txt)}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.f{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 10px;font-size:.68rem;font-family:"Cinzel",serif}
+.f.on,.f:hover{color:var(--gold);border-color:#5b4a28}
+
+.timeline{max-width:920px;margin:0 auto;position:relative}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--red),var(--gold),transparent)}
+.ti{display:grid;grid-template-columns:1fr 55px 1fr;gap:0;margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);padding:12px}
+.yr{font-family:"Cinzel Decorative",serif;color:#cc7a87;font-size:.75rem}
+.th{font-family:"Cinzel",serif;color:var(--gold2);margin:.35rem 0}
+.tt{color:var(--muted);line-height:1.7;font-size:.88rem}
+.dot{display:grid;place-items:start center;padding-top:18px}
+.dot i{display:block;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(199,164,92,.5)}
+
+.knowledge{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.acc{border:1px solid var(--line);background:var(--card)}
+.ah{padding:12px;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+.ah b{font-size:.92rem;color:var(--gold2)}
+.ab{max-height:0;overflow:hidden;transition:max-height .3s}
+.ab p{padding:0 12px 12px;color:var(--muted);line-height:1.8;font-size:.9rem}
+.acc.open .ab{max-height:320px}
+
+.side{display:grid;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);padding:12px}
+.panel h4{font-family:"Cinzel",serif;color:var(--gold);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.panel ul{list-style:none;display:grid;gap:6px}
+.panel li{color:var(--muted);font-size:.88rem;line-height:1.6}
+.help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.help-card{background:var(--card);border:1px solid var(--line);padding:12px}
+.help-card h4{font-family:"Cinzel",serif;color:var(--gold2);font-size:.86rem;margin-bottom:8px}
+.help-card p{color:var(--muted);line-height:1.75;font-size:.9rem}
+.help-card ul{list-style:none;display:grid;gap:6px;margin-top:8px}
+.help-card li{color:#b4a3aa;font-size:.87rem;line-height:1.6}
+.help-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sbtn{display:inline-block;padding:8px 10px;border:1px solid var(--line);font-family:"Cinzel",serif;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.sbtn:hover{border-color:#6a5429;background:#1a151d}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quick{background:var(--card);border:1px solid var(--line);padding:12px}
+.quick h4{font-family:"Cinzel",serif;color:var(--gold2);font-size:.84rem;margin-bottom:8px}
+.quick ol,.quick ul{margin-left:16px;color:var(--muted);line-height:1.8;font-size:.9rem}
+.quick li{margin-bottom:4px}
+.print-card{background:linear-gradient(180deg,#151017,#110d14);border:1px dashed #6d5630;padding:12px}
+.print-card p{color:#cdb9b9;line-height:1.8;font-size:.9rem}
+.ruqyah-wrap{background:var(--card);border:1px solid var(--line);padding:14px;margin-top:12px}
+.rq-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.rq-title{font-family:"Cinzel",serif;color:var(--gold2);font-size:1rem}
+.rq-file{color:#b9a8af;font-size:.84rem}
+.rq-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rq-btn{border:1px solid var(--line);background:#17121a;color:var(--gold);padding:8px 10px;font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.08em}
+.rq-btn:hover{border-color:#6e572b}
+.rq-progress{margin-top:10px}
+.rq-bar{width:100%}
+.rq-meta{display:flex;justify-content:space-between;margin-top:6px;color:#a6959d;font-size:.8rem}
+.rq-list{list-style:none;display:grid;gap:6px;margin-top:10px}
+.rq-list li{padding:8px;border:1px solid #2e2431;background:#141016;color:#c0b1b7;cursor:pointer;font-size:.9rem}
+.rq-list li.on{border-color:#6a5428;color:var(--gold2)}
+
+.research-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.research-list{background:var(--card);border:1px solid var(--line);padding:14px}
+.research-list h4,.glossary h4,.sources h4{font-family:"Cinzel",serif;color:var(--gold);font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
+.research-list ul,.glossary ul,.sources ul{list-style:none;display:grid;gap:7px}
+.research-list li,.glossary li,.sources li{color:var(--muted);font-size:.9rem;line-height:1.65}
+.glossary,.sources{background:var(--card);border:1px solid var(--line);padding:14px}
+.term{color:var(--gold2)}
+.case-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.case-table-wrap{overflow:auto;border:1px solid var(--line);background:var(--card)}
+.case-table{width:100%;border-collapse:collapse;min-width:760px}
+.case-table th,.case-table td{border-bottom:1px solid #2a212d;padding:10px 9px;text-align:left;font-size:.86rem;color:var(--muted);vertical-align:top}
+.case-table th{font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.12em;color:var(--gold2);text-transform:uppercase;background:#120f15}
+.case-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.d-high{background:#2d9f73}.d-med{background:#b99943}.d-low{background:#a14c4c}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gallery .g{border:1px solid var(--line);background:var(--card);overflow:hidden;aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.gallery .g:hover img{transform:scale(1.05)}
+
+.dev{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);padding:16px}
+.dp{width:160px;height:160px;border-radius:50%;border:2px solid #5e4a22;overflow:hidden}
+.dp img{width:100%;height:100%;object-fit:cover}
+.dev h3{font-family:"Cinzel",serif;color:var(--gold2)}
+.dev p{color:var(--muted);line-height:1.8}
+
+footer{padding:30px 0;border-top:1px solid var(--line);color:#857883;font-family:"Cinzel",serif;font-size:.66rem;letter-spacing:.12em;text-align:center}
+
+#top{position:fixed;right:16px;bottom:16px;z-index:800;border:none;background:var(--red);color:#fff;width:40px;height:40px;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.2s}
+#top.on{opacity:1;transform:translateY(0)}
+
+#bgm-wrap{position:fixed;right:16px;bottom:64px;z-index:900}
+#bgm-btn{border:1px solid #654616;background:rgba(10,8,12,.9);color:var(--gold2);padding:10px 12px;border-radius:999px;font-family:"Cinzel",serif;font-size:.68rem;letter-spacing:.1em}
+#bgm-note{margin-top:6px;font-size:.62rem;color:#907f88;text-align:right}
+
+.mnav{display:none;position:fixed;top:68px;left:0;right:0;background:#09080b;border-bottom:1px solid var(--line);z-index:999;padding:10px 18px}
+.mnav a{display:block;padding:8px 0;color:#c4b4bb}
+#pdf-btn{position:fixed;right:16px;bottom:118px;z-index:900;border:1px solid #654616;background:rgba(10,8,12,.9);color:var(--gold2);padding:9px 11px;border-radius:999px;font-family:"Cinzel",serif;font-size:.66rem}
+.report-cover{display:none}
+.cover-inner{max-width:900px;margin:0 auto;padding:80px 20px 40px;text-align:center}
+.cover-mark{font-family:"Cinzel Decorative",serif;font-size:2rem;color:var(--gold2);margin-bottom:10px}
+.cover-title{font-family:"Cinzel Decorative",serif;font-size:2.4rem;line-height:1.2;color:var(--gold2);margin-bottom:10px}
+.cover-sub{font-family:"Cinzel",serif;letter-spacing:.18em;text-transform:uppercase;color:#ba9c71;font-size:.72rem;margin-bottom:20px}
+.cover-note{max-width:700px;margin:0 auto 24px;color:var(--muted);line-height:1.8}
+.cover-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:1px solid var(--line);background:var(--card);padding:10px;max-width:860px;margin:0 auto 24px}
+.cover-meta div{font-size:.82rem;color:#b5a4ab}
+.sig-block{display:grid;grid-template-columns:100px 1fr;gap:12px;max-width:460px;margin:26px auto 0;align-items:center;border:1px solid var(--line);padding:10px;background:var(--card)}
+.sig-photo{width:86px;height:86px;border-radius:50%;overflow:hidden;border:1px solid #5f4e2d}
+.sig-photo img{width:100%;height:100%;object-fit:cover}
+.sig-text b{display:block;color:var(--gold2)}
+.sig-text span{font-size:.82rem;color:var(--muted)}
+
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal-box{width:min(860px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line)}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#151117}
+.mh h3{font-family:"Cinzel",serif;color:var(--gold2);line-height:1.4}
+.mc{padding:14px}
+.mc p{color:var(--muted);line-height:1.85;font-size:.95rem;margin-bottom:10px}
+.mc h5{font-family:"Cinzel",serif;color:var(--gold);margin:12px 0 6px}
+.close{background:transparent;border:1px solid var(--line);color:var(--muted);padding:5px 9px;cursor:pointer}
+
+@media (max-width:980px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .knowledge{grid-template-columns:1fr}
+  .research-grid{grid-template-columns:1fr}
+  .help-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .st:nth-child(2){border-right:none}.st:nth-child(3),.st:nth-child(4){border-top:1px solid var(--line)}
+}
+@media (max-width:760px){
+  .links{display:none}.menu{display:block}
+  .cards{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .timeline::before{left:18px}
+  .ti{grid-template-columns:34px 1fr}
+  .ti>div:first-child{display:none}
+  .dot{grid-column:1}.box{grid-column:2}
+  .dev{grid-template-columns:1fr;text-align:center}
+  .dp{margin:0 auto}
+  .help-grid{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:1fr}
+}
+@media (pointer:coarse){
+  #particles{opacity:.3}
+}
+@media print{
+  #particles,#progress,#top,#bgm-wrap,#pdf-btn,.menu,.mnav,nav,.case-controls,.sbtn{display:none!important}
+  .report-cover{display:block!important;page-break-after:always}
+  body{background:#fff;color:#111}
+  .card,.panel,.box,.research-list,.glossary,.sources,.case-table-wrap,.dev,.acc{border:1px solid #ccc;background:#fff}
+  .ch,.ttl,.th,.logo,.dev h3{color:#111!important;text-shadow:none}
+  .cp,.tt,.sd,.panel li,.acc .ab p,.dev p,.sources li,.research-list li{color:#333!important}
+  .cover-mark,.cover-title{color:#111!important}
+  .cover-sub,.cover-note,.cover-meta div,.sig-text span{color:#333!important}
+  .sig-block,.cover-meta{border-color:#ccc;background:#fff}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="particles"></canvas>
+<section class="report-cover" id="report-cover">
+  <div class="cover-inner">
+    <div class="cover-mark">☽</div>
+    <h1 class="cover-title">অন্ধকারের আর্কাইভ</h1>
+    <p class="cover-sub">Black Magic / Occult Research Dossier</p>
+    <p class="cover-note">এই রিপোর্টটি শিক্ষামূলক, গবেষণামূলক এবং সচেতনতামূলক উদ্দেশ্যে প্রস্তুত করা হয়েছে। এতে ইতিহাস, মনোবিজ্ঞান, ধর্মীয় সতর্কতা, এবং কেস-স্টাডি ভিত্তিক উপস্থাপন রয়েছে।</p>
+    <div class="cover-meta">
+      <div><strong>Report ID:</strong> <span id="rId"></span></div>
+      <div><strong>Generated:</strong> <span id="rDate"></span></div>
+      <div><strong>Version:</strong> <span id="rVer">v2.0 Research Edition</span></div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-photo"><img src="developer.jpg" alt="Developer" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop'"></div>
+      <div class="sig-text">
+        <b>Abdullah Al Fahim</b>
+        <span>Developer & Project Curator</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav id="nav">
+  <a class="logo" href="#hero">☽ অন্ধকারের আর্কাইভ</a>
+  <div class="links">
+    <a href="#archive">আর্কাইভ</a><a href="#history">ইতিহাস</a><a href="#knowledge">জ্ঞানকোষ</a><a href="#help-hub">সহায়তা</a><a href="#gallery">গ্যালারি</a><a href="#developer">ডেভেলপার</a>
+  </div>
+  <button class="menu" id="menu">MENU</button>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="#archive">আর্কাইভ</a><a href="#history">ইতিহাস</a><a href="#knowledge">জ্ঞানকোষ</a><a href="#gallery">গ্যালারি</a><a href="#developer">ডেভেলপার</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"><img src="hero-main.jpg" alt="অন্ধকারের পটভূমি" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1600&auto=format&fit=crop'"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">নিষিদ্ধ জ্ঞানের গভীর অন্বেষণ</p>
+    <h1>অন্ধকারের আর্কাইভ</h1>
+    <p class="sub">কালো যাদু · কুফরি · ইতিহাস · মনোবিজ্ঞান</p>
+    <p class="desc">এই প্রকল্পটি এখন একটি আধুনিক তথ্যভান্ডার: গবেষণা-ভিত্তিক প্রবন্ধ, তুলনামূলক বিশ্লেষণ, ঐতিহাসিক টাইমলাইন, মিথ বনাম বাস্তবতা, সতর্কতামূলক ইসলামিক নোট এবং গভীর কেস স্টাডির সমন্বয়।</p>
+    <div class="btns">
+      <a class="btn pr" href="#archive">প্রবন্ধ পড়ুন</a>
+      <a class="btn ol" href="#knowledge">প্রশ্নোত্তর</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="st"><div class="n" data-to="220">0</div><div class="l">গবেষণা নোট</div></div>
+  <div class="st"><div class="n" data-to="18">0</div><div class="l">বিষয় বিভাগ</div></div>
+  <div class="st"><div class="n" data-to="64">0</div><div class="l">কেস স্টাডি</div></div>
+  <div class="st"><div class="n" data-to="9200">0</div><div class="l">রেফারেন্স উদ্ধৃতি</div></div>
+</div>
+
+<section class="sec" id="archive">
+  <div class="container">
+    <div class="head"><div class="tag">জ্ঞানভান্ডার</div><h2 class="ttl">বিস্তৃত প্রবন্ধ আর্কাইভ</h2><div class="line"></div><p class="sd">সার্চ, ক্যাটাগরি ফিল্টার, এবং ডায়নামিক কার্ডসহ অনেক তথ্য একসাথে।</p></div>
+    <div class="toolbar">
+      <input id="q" class="search" placeholder="প্রবন্ধ খুঁজুন...">
+      <div class="filters">
+        <button class="f on" data-f="all">সব</button><button class="f" data-f="islamic">ইসলামিক</button><button class="f" data-f="history">ইতিহাস</button><button class="f" data-f="science">বিজ্ঞান</button><button class="f" data-f="occult">গ্রিমোয়ার</button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="sec" id="history">
+  <div class="container">
+    <div class="head"><div class="tag">ঐতিহাসিক মাইলফলক</div><h2 class="ttl">কালো বিদ্যার টাইমলাইন</h2><div class="line"></div></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section class="sec" id="knowledge">
+  <div class="container">
+    <div class="head"><div class="tag">প্রশ্নোত্তর</div><h2 class="ttl">বিশদ জ্ঞানকোষ</h2><div class="line"></div></div>
+    <div class="knowledge">
+      <div id="accWrap"></div>
+      <div class="side">
+        <div class="panel"><h4>মিথ বনাম বাস্তবতা</h4><ul id="myths"></ul></div>
+        <div class="panel"><h4>সতর্কতামূলক নোট</h4><ul><li>জাদুবিদ্যা ইসলামে হারাম ও কুফরির পথে নিয়ে যেতে পারে।</li><li>অসুস্থতার ক্ষেত্রে প্রথমে চিকিৎসক, পাশাপাশি শারঈ রুকইয়া।</li><li>অজানা তাবিজ/মন্ত্র/অ্যাপ-ভিত্তিক occult guide এড়িয়ে চলুন।</li><li>কুরআন তিলাওয়াত, সকাল-সন্ধ্যার যিকির নিরাপত্তার মূল স্তম্ভ।</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="container">
+    <div class="head"><div class="tag">ভিজ্যুয়াল আর্কাইভ</div><h2 class="ttl">লোকাল ইমেজ গ্যালারি</h2><div class="line"></div><p class="sd">নিচের ফাইলনেমগুলো একই ফোল্ডারে রাখলেই সব জায়গায় ছবি অটো-লোড হবে।</p></div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="research">
+  <div class="container">
+    <div class="head"><div class="tag">ডিপ রিসার্চ</div><h2 class="ttl">রিসার্চ লাইব্রেরি ও টার্ম গ্লসারি</h2><div class="line"></div><p class="sd">বই, জার্নাল-নির্ভর বিশ্লেষণ, টার্ম ব্যাখ্যা এবং রেফারেন্স সোর্স নোট একসাথে।</p></div>
+    <div class="research-grid">
+      <div class="research-list">
+        <h4>গবেষণা সূচি (বিস্তৃত)</h4>
+        <ul id="researchList"></ul>
+      </div>
+      <div class="side">
+        <div class="glossary"><h4>টার্ম গ্লসারি</h4><ul id="glossaryList"></ul></div>
+        <div class="sources"><h4>সোর্স নোটস</h4><ul id="sourceList"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cases">
+  <div class="container">
+    <div class="head"><div class="tag">ডকুমেন্টেড কেস</div><h2 class="ttl">Case Studies Repository</h2><div class="line"></div><p class="sd">ইতিহাস, মনোবিজ্ঞান, ধর্মীয় ব্যাখ্যা ও স্বাস্থ্যভিত্তিক পর্যবেক্ষণে সংগৃহীত কেস-তালিকা।</p></div>
+    <div class="case-controls">
+      <button class="f on cfilter" data-cf="all">সব কেস</button>
+      <button class="f cfilter" data-cf="history">ইতিহাস</button>
+      <button class="f cfilter" data-cf="clinical">ক্লিনিকাল</button>
+      <button class="f cfilter" data-cf="social">সামাজিক</button>
+      <button class="f cfilter" data-cf="faith">ধর্মীয় দৃষ্টিভঙ্গি</button>
+    </div>
+    <div class="case-table-wrap">
+      <table class="case-table">
+        <thead>
+          <tr>
+            <th>কেস</th><th>সময়/অঞ্চল</th><th>শ্রেণি</th><th>মূল পর্যবেক্ষণ</th><th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="caseBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="help-hub">
+  <div class="container">
+    <div class="head"><div class="tag">জনসচেতনতা ও উপকার</div><h2 class="ttl">কালোযাদু, তাবিজ ও প্রতিকার তথ্যভান্ডার</h2><div class="line"></div><p class="sd">এই সেকশনটি মানুষের নিরাপত্তা ও উপকারের জন্য। ক্ষতিকর কাজ শেখানো নয়, বরং প্রতিরোধ, সচেতনতা ও সঠিক সহায়তার পথ দেখানো।</p></div>
+    <div class="help-grid">
+      <article class="help-card">
+        <h4>কালোযাদু: কী জানা জরুরি</h4>
+        <p>অস্বাভাবিক সমস্যা দেখলেই কালোযাদু ধরে নেওয়া ঠিক নয়। অনেক সময় স্বাস্থ্য, মানসিক চাপ, বা সামাজিক কারণ থাকে। যাচাই ছাড়া সিদ্ধান্ত নিলে ক্ষতি বাড়ে।</p>
+        <ul>
+          <li>• প্রথমে লক্ষণ লিখে রাখুন (কখন, কীভাবে, কতবার)।</li>
+          <li>• চিকিৎসাগত কারণ বাদ দিন (ডাক্তার/বিশেষজ্ঞ পরামর্শ)।</li>
+          <li>• ভয়-ভিত্তিক গুজব ও সোশ্যাল মিডিয়া ট্র্যাপ থেকে দূরে থাকুন।</li>
+        </ul>
+        <div class="help-btns">
+          <a class="sbtn" href="#cases">Case Studies</a>
+          <a class="sbtn" href="#research">Research Notes</a>
+        </div>
+      </article>
+      <article class="help-card">
+        <h4>তাবিজ সম্পর্কে সতর্কতা</h4>
+        <p>অজানা তাবিজ, গোপন মন্ত্র বা অত্যধিক টাকার বিনিময়ে ‘গ্যারান্টি প্রতিকার’—এসব প্রতারণা হতে পারে। বিশ্বাসগত ঝুঁকি ও আর্থিক ক্ষতি দুইই হতে পারে।</p>
+        <ul>
+          <li>• অজানা লেখা/চিহ্নযুক্ত তাবিজ ব্যবহার করবেন না।</li>
+          <li>• যেকোনো ‘secret ritual’ দাবিকে সন্দেহের চোখে দেখুন।</li>
+          <li>• পরিবারের সঙ্গে পরামর্শ ছাড়া সিদ্ধান্ত নেবেন না।</li>
+        </ul>
+        <div class="help-btns">
+          <a class="sbtn" href="#knowledge">FAQ</a>
+          <a class="sbtn" href="#developer">যোগাযোগ নির্দেশনা</a>
+        </div>
+      </article>
+      <article class="help-card">
+        <h4>প্রতিকার ও সাপোর্ট প্ল্যান</h4>
+        <p>ধর্মীয় অনুশীলন + চিকিৎসা সহায়তা + পরিবারিক সমর্থন—এই তিন স্তরের পদ্ধতি সবচেয়ে নিরাপদ। ধাপে ধাপে বাস্তব করণীয় বেছে নিন।</p>
+        <ul>
+          <li>• নিয়মিত দুআ/যিকির/কুরআন তিলাওয়াতে ধারাবাহিক থাকুন।</li>
+          <li>• ঘুম, খাবার, স্ট্রেস ম্যানেজমেন্ট ঠিক করুন।</li>
+          <li>• দীর্ঘস্থায়ী লক্ষণে mental health support নিন।</li>
+        </ul>
+        <div class="help-btns">
+          <a class="sbtn" href="https://quran.com/2/255" target="_blank" rel="noopener noreferrer">Ayatul Kursi</a>
+          <a class="sbtn" href="https://quran.com/113" target="_blank" rel="noopener noreferrer">Surah Falaq</a>
+          <a class="sbtn" href="https://quran.com/114" target="_blank" rel="noopener noreferrer">Surah Nas</a>
+        </div>
+      </article>
+    </div>
+    <div class="quick-grid">
+      <article class="quick">
+        <h4>Emergency Steps (১ মিনিটে করণীয়)</h4>
+        <ol>
+          <li>আতঙ্কিত হবেন না, ১০টি ধীর শ্বাস নিন।</li>
+          <li>ঘটনার সময়, লক্ষণ, ট্রিগার লিখে রাখুন।</li>
+          <li>তৎক্ষণাৎ ভয়-ভিত্তিক ভিডিও/পোস্ট দেখা বন্ধ করুন।</li>
+          <li>পরিবারের বিশ্বস্ত কারও সাথে কথা বলুন।</li>
+          <li>শারীরিক অসুবিধা হলে দ্রুত চিকিৎসা সহায়তা নিন।</li>
+          <li>তারপর নিয়মিত দুআ/তিলাওয়াত রুটিনে ফিরুন।</li>
+        </ol>
+      </article>
+      <article class="quick print-card" id="family-card">
+        <h4>Family Guide — Printable Card</h4>
+        <p><strong>উদ্দেশ্য:</strong> বাড়িতে ভয় ছড়ানো নয়, স্থিরভাবে পরিস্থিতি সামলানো।</p>
+        <ul>
+          <li>কেউ “জাদু হয়েছে” বললেই সিদ্ধান্ত নয়—প্রথমে তথ্য নিন।</li>
+          <li>রোগ/ঘুম/স্ট্রেস সমস্যা আছে কি না যাচাই করুন।</li>
+          <li>অজানা তাবিজ, গোপন মন্ত্র, অতিরিক্ত অর্থ দাবি মানবেন না।</li>
+          <li>ধর্মীয় আমল + চিকিৎসা + পরিবারিক সাপোর্ট একসাথে রাখুন।</li>
+          <li>শিশু/কিশোরদের সামনে আতঙ্কজনক ভাষা ব্যবহার করবেন না।</li>
+        </ul>
+        <div class="help-btns">
+          <button class="sbtn" id="print-family">Print Family Card</button>
+          <button class="sbtn" id="print-report">Print Full Report</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ruqyah-audio">
+  <div class="container">
+    <div class="head"><div class="tag">অডিও সহায়তা</div><h2 class="ttl">রুকিয়া সুরা প্লেয়ার</h2><div class="line"></div><p class="sd">নিচে আপনি একই ফোল্ডারে রাখা রুকিয়া সুরার অডিও ইউজারকে শোনাতে পারবেন।</p></div>
+    <div class="ruqyah-wrap">
+      <div class="rq-top">
+        <div>
+          <div class="rq-title" id="rq-title">সূরা আল-ফাতিহা</div>
+          <div class="rq-file" id="rq-file">ফাইল: ruqyah-fatiha.mp3</div>
+        </div>
+        <div class="help-btns">
+          <a class="sbtn" href="https://quran.com/1" target="_blank" rel="noopener noreferrer">Text</a>
+          <a class="sbtn" href="#help-hub">প্রতিকার গাইড</a>
+        </div>
+      </div>
+      <div class="rq-controls">
+        <button class="rq-btn" id="rq-prev">⏮ Prev</button>
+        <button class="rq-btn" id="rq-play">▶ Play</button>
+        <button class="rq-btn" id="rq-next">Next ⏭</button>
+        <button class="rq-btn" id="rq-stop">■ Stop</button>
+      </div>
+      <div class="rq-progress">
+        <input class="rq-bar" type="range" id="rq-seek" min="0" max="100" value="0">
+        <div class="rq-meta"><span id="rq-time">00:00 / 00:00</span><span>Volume <input type="range" id="rq-vol" min="0" max="1" step="0.01" value="0.9"></span></div>
+      </div>
+      <ul class="rq-list" id="rq-list"></ul>
+      <audio id="rq-audio" preload="metadata"></audio>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="developer">
+  <div class="container">
+    <div class="head"><div class="tag">নির্মাতা</div><h2 class="ttl">Developer Profile</h2><div class="line"></div></div>
+    <div class="dev">
+      <div class="dp"><img src="developer.jpg" alt="Abdullah Al Fahim" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop'"></div>
+      <div>
+        <h3>Abdullah Al Fahim</h3>
+        <p>এই গবেষণামূলক প্ল্যাটফর্মটি তৈরি করেছেন <strong>Abdullah Al Fahim</strong>। উদ্দেশ্য: কালো যাদু/কুফরি বিষয়ে সঠিক তথ্য, ইতিহাসভিত্তিক বিশ্লেষণ এবং ধর্মীয় সতর্কতা একই জায়গায় উপস্থাপন করা।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© ২০২৬ অন্ধকারের আর্কাইভ · শিক্ষামূলক ও গবেষণামূলক উদ্দেশ্যে নির্মিত</footer>
+
+<button id="top" title="উপরে যান">↑</button>
+
+<div id="bgm-wrap">
+  <button id="bgm-btn">▶ BGM</button>
+  <div id="bgm-note">ফাইল: <code>bgm.mp3</code></div>
+  <audio id="bgm" preload="metadata" loop src="bgm.mp3"></audio>
+</div>
+<button id="pdf-btn">PDF রিপোর্ট</button>
+
+<div class="modal" id="articleModal">
+  <div class="modal-box">
+    <div class="mh">
+      <h3 id="mTitle">প্রবন্ধ</h3>
+      <button class="close" id="mClose">বন্ধ</button>
+    </div>
+    <div class="mc" id="mBody"></div>
+  </div>
+</div>
+
+<script src="articles.js"></script>
+<script src="cases.js"></script>
+<script src="sources.js"></script>
+<script>
+const ASSETS = {
+  gallery: ["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg","img6.jpg","img7.jpg","img8.jpg"],
+  cardImages: ["arc1.jpg","arc2.jpg","arc3.jpg","arc4.jpg","arc5.jpg","arc6.jpg","arc7.jpg","arc8.jpg","arc9.jpg","arc10.jpg"]
+};
+
+const articleData = window.ARCHIVE_ARTICLES || [];
+const articleDetails = window.ARTICLE_DETAILS || {};
+const researchItems = window.RESEARCH_ITEMS || [];
+const glossaryItems = window.GLOSSARY_ITEMS || [];
+const sourceItems = window.SOURCE_ITEMS || [];
+const caseStudies = window.CASE_STUDIES || [];
+const categoryCitations = window.CATEGORY_CITATIONS || {};
+
+const evidenceByCat = { islamic: "high", science: "high", history: "med", occult: "med" };
+articleData.forEach(a => { if (!a.evidence) a.evidence = evidenceByCat[a.cat] || "low"; });
+articleData.find(a => a.id === 15).evidence = "low";
+
+function normalizeBn(str){
+  return (str || "")
+    .toLowerCase()
+    .replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d).toString())
+    .replace(/[.,!?;:'"()\-_/\\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const timelineData = [
+  ["৩০০০ BCE","মেসোপটেমিয়ান anti-magic texts","মাকলু ট্যাবলেটে প্রাথমিক anti-sorcery মন্ত্র পাওয়া যায়।"],
+  ["৯৫০ CE","Claviculum traditions","সলোমন-সম্পর্কিত পাণ্ডুলিপি tradition বিস্তৃত হয়।"],
+  ["১৪৮৭ CE","Malleus Maleficarum","ডাইনি-শিকারকে ধর্মীয় অনুমোদনের কাঠামো দেয়।"],
+  ["১৬৯২ CE","Salem Trials","বিচারব্যবস্থায় গুজব ও spectral evidence-এর অপব্যবহার।"],
+  ["১৮৮৮ CE","Golden Dawn","আধুনিক ceremonial occult গঠিত হয়।"],
+  ["১৯৬৬ CE","Church of Satan","আধুনিক বিতর্কিত occult-branded আন্দোলনের উত্থান।"],
+  ["২০০০+","Digital Occult Era","অনলাইন misinformation এর কারণে নতুন প্রজন্মে বিভ্রান্তি।"]
+];
+
+const faqData = [
+  ["কালো যাদু কি বাস্তব?", "ধর্মীয় দৃষ্টিতে সিহর বাস্তব প্রভাব ফেলতে পারে আল্লাহর অনুমতিতে; বৈজ্ঞানিকভাবে কিছু ঘটনা নোসেবো/সাইকোসোমেটিক ব্যাখ্যায় পড়ে।"],
+  ["সিহর ও নজর এক জিনিস?", "না। সিহর সাধারণত ইচ্ছাকৃত occult practice; নজর ঈর্ষাজনিত প্রভাব, দুইটির প্রতিকার পদ্ধতি ভিন্ন হতে পারে।"],
+  ["রুকইয়া কি নিজে করা যায়?", "হ্যাঁ, কুরআনের আয়াত, দুআ ও সহীহ পদ্ধতিতে নিজে/পরিবারে করা যায়; প্রতারক রুকইয়া ব্যবসা থেকে দূরে থাকুন।"],
+  ["সব অদ্ভুত সমস্যাই কি জাদু?", "না, অনেক ক্ষেত্রেই মানসিক চাপ, চিকিৎসাগত সমস্যা বা সামাজিক কারণ থাকে—প্রথমে proper diagnosis জরুরি।"],
+  ["গ্রিমোয়ার পড়লেই কি ক্ষতি?", "কৌতূহল থেকে occult material consume করতে করতে বিশ্বাসগত ও মানসিক ক্ষতি হতে পারে; সতর্ক থাকা জরুরি।"]
+];
+
+const mythData = [
+  ["মিথ: ভুডু মানেই ক্ষতিকর জাদু","বাস্তবতা: ভুডুর ধর্মীয়-সাংস্কৃতিক উপাদান আছে; মিডিয়ায় অতিরঞ্জিত ক্ষতিকর সংস্করণ বেশি দেখা যায়।"],
+  ["মিথ: তাবিজে সব সমস্যা সমাধান","বাস্তবতা: অজানা তাবিজ বিশ্বাস ও আকীদাহ ক্ষতিগ্রস্ত করতে পারে।"],
+  ["মিথ: হরর উপসর্গ মানেই জিন-সিহর","বাস্তবতা: অনেক কেসে স্নায়বিক/মনোরোগীয় কারণ থাকে; চিকিৎসা-পরীক্ষা জরুরি।"],
+  ["মিথ: occult জ্ঞান harmless curiosity","বাস্তবতা: ভুল গাইডেড চর্চা বিশ্বাস, মানসিক স্থিতি ও আচরণে ক্ষতি করতে পারে।"]
+];
+
+const cards = document.getElementById("cards");
+let active = "all";
+function renderCards(){
+  const q = normalizeBn(document.getElementById("q").value);
+  const set = articleData.filter(a => {
+    const hay = normalizeBn(`${a.title} ${a.ex} ${a.cat}`);
+    return (active === "all" || a.cat === active) && (!q || hay.includes(q));
+  });
+  cards.innerHTML = set.map((a,idx) => `
+    <article class="card" data-id="${a.id}">
+      <div class="v"><img src="${ASSETS.cardImages[idx % ASSETS.cardImages.length]}" alt="${a.title}" onerror="this.src='https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1200&auto=format&fit=crop'"></div>
+      <div class="body">
+        <p class="ct">${a.cat}</p><h3 class="ch">${a.title}</h3><p class="cp">${a.ex}</p>
+        <span class="ev ${a.evidence}">EVIDENCE: ${a.evidence.toUpperCase()}</span>
+        <div class="meta"><span>${a.date}</span><span>${a.read} · Read More →</span></div>
+      </div>
+    </article>`).join("");
+}
+document.querySelectorAll(".f").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".f").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  active = b.dataset.f;
+  renderCards();
+});
+document.getElementById("q").addEventListener("input", renderCards);
+renderCards();
+
+const modal = document.getElementById("articleModal");
+const mTitle = document.getElementById("mTitle");
+const mBody = document.getElementById("mBody");
+function openArticle(id){
+  const art = articleData.find(x => x.id === id);
+  if(!art) return;
+  const detail = articleDetails[id];
+  const citations = categoryCitations[art.cat] || categoryCitations.default || [];
+  const related = articleData
+    .filter(x => x.id !== id && (x.cat === art.cat || Math.abs(x.id - id) <= 2))
+    .slice(0,4)
+    .map(x => `<button class="close rel" data-rid="${x.id}" style="margin:4px 6px 0 0">${x.title.slice(0,24)}...</button>`)
+    .join("");
+  const generatedLong = `
+    <h5>ভূমিকা</h5>
+    <p>${art.title} বিষয়টি বহু স্তরের: ধর্মীয় ভাষ্য, সামাজিক বাস্তবতা, এবং মনস্তাত্ত্বিক প্রতিক্রিয়া। এখানে গুজব, লোকবিশ্বাস এবং প্রমাণভিত্তিক বিশ্লেষণ আলাদা করে দেখানো হয়েছে যাতে পাঠক তথ্যকে স্তরভিত্তিকভাবে বুঝতে পারেন।</p>
+    <h5>গভীর বিশ্লেষণ</h5>
+    <p>একই ধরনের উপসর্গ বা ঘটনার ব্যাখ্যা সমাজ, ভাষা, ও বিশ্বাসভেদে ভিন্ন হয়। তাই নির্ভরযোগ্য সিদ্ধান্তে যেতে ঐতিহাসিক উৎস, ক্লিনিকাল পর্যবেক্ষণ, সামাজিক প্রসঙ্গ, ও ধর্মীয় নির্দেশনা একত্রে বিবেচনা করা দরকার।</p>
+    <p>ভয়-চালিত তথ্য সাধারণত দ্রুত ছড়ায় এবং মানুষের বিচারক্ষমতা কমায়। এজন্য evidence grading, উৎস যাচাই, এবং চিকিৎসা-ধর্মীয় সমন্বিত দৃষ্টিভঙ্গি ব্যবহার করলে ভুল সিদ্ধান্তের ঝুঁকি অনেক কমে।</p>
+    <h5>প্রায়োগিক করণীয়</h5>
+    <p>১) ঘটনার লগ রাখুন ২) শারীরিক/মানসিক লক্ষণে চিকিৎসা নিন ৩) নিয়মিত যিকির ও কুরআন তিলাওয়াত ৪) অজানা তাবিজ/মন্ত্রভিত্তিক ব্যবসা এড়িয়ে চলুন ৫) নির্ভরযোগ্য আলেম/বিশেষজ্ঞের সাথে পরামর্শ করুন।</p>
+  `;
+  const baseBody = detail
+    ? `<p>${detail.summary}</p>${detail.sections.map(s => `<h5>${s[0]}</h5><p>${s[1]}</p>`).join("")}${generatedLong}`
+    : `<p>${art.ex}</p>${generatedLong}`;
+  mTitle.textContent = art.title;
+  mBody.innerHTML = `${baseBody}<h5>ক্যাটাগরি</h5><p>${art.cat.toUpperCase()} · ${art.date} · ${art.read} · EVIDENCE: ${art.evidence.toUpperCase()}</p><h5>Footnotes / Citations</h5><ol>${citations.map(c => `<li>${c}</li>`).join("")}</ol><h5>Related গবেষণা</h5><div>${related}</div>`;
+  modal.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function closeArticle(){
+  modal.classList.remove("on");
+  document.body.style.overflow = "";
+}
+cards.addEventListener("click", (e) => {
+  const card = e.target.closest(".card");
+  if(!card) return;
+  openArticle(Number(card.dataset.id));
+});
+document.getElementById("mClose").onclick = closeArticle;
+modal.addEventListener("click", (e) => { if(e.target === modal) closeArticle(); });
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeArticle(); });
+mBody.addEventListener("click", (e) => {
+  const btn = e.target.closest(".rel");
+  if(!btn) return;
+  openArticle(Number(btn.dataset.rid));
+});
+
+document.getElementById("timeline").innerHTML = timelineData.map((t, i) => `
+  <div class="ti">
+    ${i % 2 === 0 ? `<div class="box"><div class="yr">${t[0]}</div><h4 class="th">${t[1]}</h4><p class="tt">${t[2]}</p></div><div class="dot"><i></i></div><div></div>` : `<div></div><div class="dot"><i></i></div><div class="box"><div class="yr">${t[0]}</div><h4 class="th">${t[1]}</h4><p class="tt">${t[2]}</p></div>`}
+  </div>`).join("");
+
+const accWrap = document.getElementById("accWrap");
+accWrap.innerHTML = faqData.map(([q,a]) => `
+  <div class="acc"><div class="ah"><b>${q}</b><span>▾</span></div><div class="ab"><p>${a}</p></div></div>
+`).join("");
+accWrap.querySelectorAll(".ah").forEach(h => h.onclick = () => h.parentElement.classList.toggle("open"));
+
+document.getElementById("myths").innerHTML = mythData.map(m => `<li><strong>${m[0]}</strong><br>${m[1]}</li>`).join("");
+document.getElementById("researchList").innerHTML = researchItems.map((r, i) => `<li>${i+1}. ${r}</li>`).join("");
+document.getElementById("glossaryList").innerHTML = glossaryItems.map(g => `<li><span class="term">${g[0]}</span> — ${g[1]}</li>`).join("");
+document.getElementById("sourceList").innerHTML = sourceItems.map(s => `<li>${s}</li>`).join("");
+const caseBody = document.getElementById("caseBody");
+let activeCase = "all";
+function renderCases(){
+  const rows = caseStudies.filter(c => activeCase === "all" || c.type === activeCase);
+  caseBody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.name}</td>
+      <td>${r.where}</td>
+      <td>${r.type}</td>
+      <td>${r.obs}</td>
+      <td><span class="case-dot d-${r.evidence}"></span>${r.evidence.toUpperCase()}</td>
+    </tr>
+  `).join("");
+}
+document.querySelectorAll(".cfilter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".cfilter").forEach(x => x.classList.remove("on"));
+    btn.classList.add("on");
+    activeCase = btn.dataset.cf;
+    renderCases();
+  });
+});
+renderCases();
+
+document.getElementById("galleryGrid").innerHTML = ASSETS.gallery.map(n => `
+  <div class="g"><img src="${n}" alt="${n}" onerror="this.src='https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=1000&auto=format&fit=crop'"></div>
+`).join("");
+
+const nav = document.getElementById("nav");
+const topBtn = document.getElementById("top");
+const progress = document.getElementById("progress");
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  nav.classList.toggle("s", y > 25);
+  topBtn.classList.toggle("on", y > 350);
+  const total = document.body.scrollHeight - innerHeight;
+  progress.style.width = Math.min(100, y / total * 100) + "%";
+});
+topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+const nums = document.querySelectorAll(".n");
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = +e.target.dataset.to;
+    let c = 0;
+    const step = t / 60;
+    const timer = setInterval(() => {
+      c += step;
+      if (c >= t) { c = t; clearInterval(timer); }
+      e.target.textContent = Math.floor(c).toLocaleString("bn-BD");
+    }, 20);
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.5 });
+nums.forEach(n => io.observe(n));
+
+const bgm = document.getElementById("bgm");
+const bgmBtn = document.getElementById("bgm-btn");
+let playing = false;
+bgmBtn.onclick = async () => {
+  try {
+    if (!playing) {
+      await bgm.play();
+      playing = true;
+      bgmBtn.textContent = "⏸ BGM";
+    } else {
+      bgm.pause();
+      playing = false;
+      bgmBtn.textContent = "▶ BGM";
+    }
+  } catch (err) {
+    bgmBtn.textContent = "ফাইল দিন: bgm.mp3";
+  }
+};
+
+// Ruqyah local audio player
+const ruqyahTracks = [
+  { title: "সূরা আল-ফাতিহা", file: "ruqyah-fatiha.mp3" },
+  { title: "আয়াতুল কুরসি", file: "ruqyah-ayatul-kursi.mp3" },
+  { title: "সূরা আল-ইখলাস", file: "ruqyah-ikhlas.mp3" },
+  { title: "সূরা আল-ফালাক", file: "ruqyah-falaq.mp3" },
+  { title: "সূরা আন-নাস", file: "ruqyah-nas.mp3" },
+  { title: "সূরা আল-বাকারা ১-৫", file: "ruqyah-baqarah-1-5.mp3" },
+  { title: "সূরা আল-বাকারা ১০২", file: "ruqyah-baqarah-102.mp3" }
+];
+const rqAudio = document.getElementById("rq-audio");
+const rqTitle = document.getElementById("rq-title");
+const rqFile = document.getElementById("rq-file");
+const rqList = document.getElementById("rq-list");
+const rqPlay = document.getElementById("rq-play");
+const rqSeek = document.getElementById("rq-seek");
+const rqVol = document.getElementById("rq-vol");
+const rqTime = document.getElementById("rq-time");
+let rqIndex = 0;
+let rqPlaying = false;
+
+function fmt(t){
+  if (!Number.isFinite(t)) return "00:00";
+  const m = Math.floor(t/60).toString().padStart(2,"0");
+  const s = Math.floor(t%60).toString().padStart(2,"0");
+  return `${m}:${s}`;
+}
+function renderRuqyahList(){
+  rqList.innerHTML = ruqyahTracks.map((t,i)=>`<li data-i="${i}" class="${i===rqIndex?"on":""}">${i+1}. ${t.title} — ${t.file}</li>`).join("");
+}
+function loadRuqyah(i){
+  rqIndex = (i + ruqyahTracks.length) % ruqyahTracks.length;
+  const t = ruqyahTracks[rqIndex];
+  rqTitle.textContent = t.title;
+  rqFile.textContent = `ফাইল: ${t.file}`;
+  rqAudio.src = t.file;
+  rqSeek.value = 0;
+  rqTime.textContent = "00:00 / 00:00";
+  renderRuqyahList();
+}
+async function toggleRuqyah(){
+  try{
+    if(!rqPlaying){
+      await rqAudio.play();
+      rqPlaying = true;
+      rqPlay.textContent = "⏸ Pause";
+    }else{
+      rqAudio.pause();
+      rqPlaying = false;
+      rqPlay.textContent = "▶ Play";
+    }
+  }catch(err){
+    rqPlay.textContent = "ফাইল চেক করুন";
+  }
+}
+document.getElementById("rq-prev").onclick = async () => { loadRuqyah(rqIndex-1); if(rqPlaying) await rqAudio.play(); };
+document.getElementById("rq-next").onclick = async () => { loadRuqyah(rqIndex+1); if(rqPlaying) await rqAudio.play(); };
+document.getElementById("rq-stop").onclick = () => { rqAudio.pause(); rqAudio.currentTime = 0; rqPlaying = false; rqPlay.textContent = "▶ Play"; };
+rqPlay.onclick = toggleRuqyah;
+rqVol.oninput = () => { rqAudio.volume = Number(rqVol.value); };
+rqSeek.oninput = () => {
+  if (!Number.isFinite(rqAudio.duration)) return;
+  rqAudio.currentTime = (Number(rqSeek.value) / 100) * rqAudio.duration;
+};
+rqAudio.addEventListener("timeupdate", () => {
+  if (Number.isFinite(rqAudio.duration) && rqAudio.duration > 0) {
+    rqSeek.value = ((rqAudio.currentTime / rqAudio.duration) * 100).toFixed(2);
+    rqTime.textContent = `${fmt(rqAudio.currentTime)} / ${fmt(rqAudio.duration)}`;
+  }
+});
+rqAudio.addEventListener("ended", async () => {
+  loadRuqyah(rqIndex+1);
+  if (rqPlaying) await rqAudio.play();
+});
+rqList.addEventListener("click", async (e) => {
+  const li = e.target.closest("li");
+  if (!li) return;
+  const i = Number(li.dataset.i);
+  loadRuqyah(i);
+  if (rqPlaying) await rqAudio.play();
+});
+loadRuqyah(0);
+
+const menuBtn = document.getElementById("menu");
+const mnav = document.getElementById("mnav");
+menuBtn.onclick = () => mnav.style.display = mnav.style.display === "block" ? "none" : "block";
+mnav.querySelectorAll("a").forEach(a => a.onclick = () => mnav.style.display = "none");
+document.getElementById("pdf-btn").addEventListener("click", () => window.print());
+document.getElementById("print-report").addEventListener("click", () => window.print());
+document.getElementById("print-family").addEventListener("click", () => {
+  const card = document.getElementById("family-card").innerHTML;
+  const w = window.open("", "_blank", "width=900,height=700");
+  if (!w) return;
+  w.document.write(`
+    <!doctype html>
+    <html><head><meta charset="utf-8"><title>Family Guide Card</title>
+    <style>
+      body{font-family:Georgia,serif;padding:24px;line-height:1.8;color:#222}
+      .box{border:1px solid #999;padding:16px}
+      h4{margin:0 0 10px}
+      ul{margin-left:18px}
+    </style></head><body><div class="box">${card}</div></body></html>
+  `);
+  w.document.close();
+  w.focus();
+  setTimeout(() => w.print(), 350);
+});
+function fillReportMeta(){
+  const d = new Date();
+  const id = `AAR-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${Math.random().toString(36).slice(2,7).toUpperCase()}`;
+  document.getElementById("rId").textContent = id;
+  document.getElementById("rDate").textContent = d.toLocaleString("bn-BD");
+}
+fillReportMeta();
+
+// Smooth mobile-friendly particles.
+const cvs = document.getElementById("particles");
+const c = cvs.getContext("2d");
+let W = 0, H = 0;
+function rs(){W = cvs.width = innerWidth;H = cvs.height = innerHeight;}
+rs();addEventListener("resize",rs);
+const isMobile = matchMedia("(pointer:coarse)").matches || innerWidth < 760;
+const count = isMobile ? 35 : 90;
+const p = Array.from({length:count},() => ({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.18,vy:-(Math.random()*.22+.05),r:Math.random()*1.3+.3,a:Math.random()*.6+.1}));
+function tick(){
+  c.clearRect(0,0,W,H);
+  for(const k of p){
+    c.beginPath();
+    c.arc(k.x,k.y,k.r,0,Math.PI*2);
+    c.fillStyle = Math.random() > .65 ? `rgba(158,15,31,${k.a})` : `rgba(199,164,92,${k.a})`;
+    c.fill();
+    k.x += k.vx; k.y += k.vy;
+    if(k.y < -5 || k.x < -5 || k.x > W + 5){k.x = Math.random()*W; k.y = H + 6;}
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
